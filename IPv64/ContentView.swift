@@ -79,14 +79,10 @@ struct ContentView: View {
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
-                // Opening the app clears the badge (counter kept by the Notification Service Extension)
-                // and removes its notifications from Notification Center.
-                UserStorage.sharedDefault?.set(0, forKey: "BADGE_COUNT")
-                UNUserNotificationCenter.current().setBadgeCount(0)
-                UNUserNotificationCenter.current().removeAllDeliveredNotifications()
                 userStorage.InAppSwitcher = false
+                // Notifications stay in Notification Center; the badge follows what is left there.
                 // Retries the account id too: the first lookup may have failed offline.
-                Task { await registrar.ensureAccountId(); nodes.syncWithCloud() }
+                Task { await AppDelegate.syncBadge(); await registrar.ensureAccountId(); nodes.syncWithCloud() }
             } else if newPhase == .inactive {
                 biometrics.isAuthenticated = false
                 userStorage.InAppSwitcher = true

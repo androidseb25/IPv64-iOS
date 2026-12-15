@@ -513,6 +513,46 @@
         }
       }
     },
+    "%lld nodes without direct access" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Node ohne direkten Zugriff"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Nodes ohne direkten Zugriff"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld node without direct access"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nodes without direct access"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld of %lld nodes run the honeypot" : {
       "localizations" : {
         "de" : {
@@ -767,6 +807,16 @@
         }
       }
     },
+    "1. Open web interface" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Web-Interface öffnen"
+          }
+        }
+      }
+    },
     "1.2" : {
       "localizations" : {
         "de" : {
@@ -797,6 +847,16 @@
         }
       }
     },
+    "2. Create a key on the API tab and copy it" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Erstelle im Tab „API“ einen Key und kopiere ihn"
+          }
+        }
+      }
+    },
     "2001:db8:1234:5600::/56" : {
       "localizations" : {
         "de" : {
@@ -813,6 +873,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "24 Std."
+          }
+        }
+      }
+    },
+    "3. Tap Connect and paste it" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Auf „Verbinden“ tippen und ihn einfügen"
           }
         }
       }
@@ -1403,6 +1473,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alle aktiven DNS-Einträge von %@ werden gelöscht und die Zone wird neu angelegt. Das kann nicht rückgängig gemacht werden. Gib zur Bestätigung den Domainnamen ein."
+          }
+        }
+      }
+    },
+    "All nodes are connected directly." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Nodes sind direkt verbunden."
           }
         }
       }
@@ -2533,6 +2613,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Das Verbindungs-Timeout muss größer als 0 sein."
+          }
+        }
+      }
+    },
+    "Connect your Node64 directly with this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde deinen Node64 direkt mit diesem Gerät."
           }
         }
       }
@@ -3797,6 +3887,16 @@
         }
       }
     },
+    "Enter address manually" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse manuell eingeben"
+          }
+        }
+      }
+    },
     "Enter at least one domain name." : {
       "localizations" : {
         "de" : {
@@ -4237,6 +4337,26 @@
         }
       }
     },
+    "Find nodes in your network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nodes im Netzwerk finden"
+          }
+        }
+      }
+    },
+    "Find nodes in your network and connect them" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finde Nodes in deinem Netzwerk und verbinde sie"
+          }
+        }
+      }
+    },
     "Find out whether a password was tried by attackers at Honeypot64 sensors. The password is hashed on your device (SHA-1) and only the first 5 characters of the hash are sent. The password itself never leaves your device." : {
       "localizations" : {
         "de" : {
@@ -4493,6 +4613,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erhalte eine Push-Benachrichtigung auf diesem Gerät, wenn ein Healthcheck offline geht oder wieder online ist."
+          }
+        }
+      }
+    },
+    "Get more out of your nodes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hol mehr aus deinen Nodes"
           }
         }
       }
@@ -5627,6 +5757,16 @@
         }
       }
     },
+    "Live status" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-Status"
+          }
+        }
+      }
+    },
     "Load more" : {
       "localizations" : {
         "de" : {
@@ -5867,6 +6007,16 @@
         }
       }
     },
+    "Manage them right in the app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwalte sie direkt in der App"
+          }
+        }
+      }
+    },
     "Managed by DNS failover. Change it in the failover policy." : {
       "localizations" : {
         "de" : {
@@ -6093,6 +6243,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modus 1 und 2 laufen auf einem Node64 mit dem Proxy64-Modul. Verbinde einen unter Mehr → Nodes."
+          }
+        }
+      }
+    },
+    "Modules" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Module"
           }
         }
       }
@@ -6707,6 +6867,16 @@
         }
       }
     },
+    "No node found. Make sure it is running and in the same network." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Node gefunden. Prüfe, ob er läuft und im selben Netzwerk ist."
+          }
+        }
+      }
+    },
     "No node reachable" : {
       "localizations" : {
         "de" : {
@@ -6963,6 +7133,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Node …"
+          }
+        }
+      }
+    },
+    "Node64" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Node64"
           }
         }
       }
@@ -7597,6 +7777,16 @@
         }
       }
     },
+    "Open web interface" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web-Interface öffnen"
+          }
+        }
+      }
+    },
     "Operator" : {
       "localizations" : {
         "de" : {
@@ -8153,6 +8343,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proxy-Host"
+          }
+        }
+      }
+    },
+    "Proxy64 & DNS64" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy64 & DNS64"
           }
         }
       }
@@ -9167,6 +9367,36 @@
         }
       }
     },
+    "Search again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut suchen"
+          }
+        }
+      }
+    },
+    "Search network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerk durchsuchen"
+          }
+        }
+      }
+    },
+    "Searching your network…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche im Netzwerk…"
+          }
+        }
+      }
+    },
     "Secret" : {
       "localizations" : {
         "de" : {
@@ -9193,6 +9423,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sicherheit"
+          }
+        }
+      }
+    },
+    "See what your node is doing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh, was dein Node gerade macht"
           }
         }
       }
@@ -9983,6 +10223,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tags, durch Komma getrennt"
+          }
+        }
+      }
+    },
+    "Tap + to find a node in your network or link one with the code from \"ipv64 link\"." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf +, um einen Node in deinem Netzwerk zu finden oder einen mit dem Code aus „ipv64 link“ zu verknüpfen."
           }
         }
       }
@@ -11027,6 +11277,16 @@
         }
       }
     },
+    "Turn modules on and off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte Module ein und aus"
+          }
+        }
+      }
+    },
     "Type" : {
       "localizations" : {
         "de" : {
@@ -11323,6 +11583,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Updates"
+          }
+        }
+      }
+    },
+    "Updates every 5 seconds" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisiert alle 5 Sekunden"
           }
         }
       }
@@ -11847,6 +12117,16 @@
         }
       }
     },
+    "Your iPhone must be in the same Wi-Fi as the node." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein iPhone muss im selben WLAN wie der Node sein."
+          }
+        }
+      }
+    },
     "Your nodes" : {
       "localizations" : {
         "de" : {
@@ -12303,6 +12583,296 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "≈ %@ pro Stunde"
+          }
+        }
+      }
+    },
+    "Connect your node" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde deinen Node"
+          }
+        }
+      }
+    },
+    "Connect to your node by IP or link. No account needed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde dich per IP oder Link mit deinem Node. Kein Konto nötig."
+          }
+        }
+      }
+    },
+    "Change the address or API key of this node." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändere die Adresse oder den API-Key dieses Nodes."
+          }
+        }
+      }
+    },
+    "Found in your network. Just add an API key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Netzwerk gefunden. Es fehlt nur noch ein API-Key."
+          }
+        }
+      }
+    },
+    "IP or link — port 8080 and /api are added automatically." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IP oder Link – Port 8080 und /api werden automatisch ergänzt."
+          }
+        }
+      }
+    },
+    "Where do I find the key?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo finde ich den Key?"
+          }
+        }
+      }
+    },
+    "Open the node's web interface in your browser" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne das Web-Interface des Nodes in deinem Browser"
+          }
+        }
+      }
+    },
+    "Open the API tab and create a key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne den Tab „API“ und erstelle einen Key"
+          }
+        }
+      }
+    },
+    "Copy the key and paste it here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiere den Key und füge ihn hier ein"
+          }
+        }
+      }
+    },
+    "Alarm history" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarmverlauf"
+          }
+        }
+      }
+    },
+    "Loading alarms…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarme werden geladen …"
+          }
+        }
+      }
+    },
+    "No alarms yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Alarme"
+          }
+        }
+      }
+    },
+    "The list shows when an alarm was triggered, not whether delivery succeeded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Liste zeigt, wann ein Alarm ausgelöst wurde, nicht ob die Zustellung geklappt hat."
+          }
+        }
+      }
+    },
+    "Paused until %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert bis %@"
+          }
+        }
+      }
+    },
+    "Last error %@: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Fehler %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Errors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehler"
+          }
+        }
+      }
+    },
+    "Ø response time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ø Antwortzeit"
+          }
+        }
+      }
+    },
+    "Answered first" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuerst geantwortet"
+          }
+        }
+      }
+    },
+    "Paused until" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert bis"
+          }
+        }
+      }
+    },
+    "Last error %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Fehler %@"
+          }
+        }
+      }
+    },
+    "Recent errors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Fehler"
+          }
+        }
+      }
+    },
+    "No errors in the query log." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Fehler im Query-Log."
+          }
+        }
+      }
+    },
+    "The history only reaches as far back as the query log is kept." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Verlauf reicht nur so weit zurück, wie das Query-Log aufbewahrt wird."
+          }
+        }
+      }
+    },
+    "DNS64 widget" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS64-Widget"
+          }
+        }
+      }
+    },
+    "Tapping a notification removes only that one. The others stay in Notification Center, and the badge counts them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippst du auf eine Mitteilung, verschwindet nur diese. Die anderen bleiben in der Mitteilungszentrale, und das Badge zählt sie."
+          }
+        }
+      }
+    },
+    "The bell in Healthchecks shows the recent alarms of your checks, grouped by day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Glocke in Healthchecks zeigt die letzten Alarme deiner Checks, nach Tagen gruppiert."
+          }
+        }
+      }
+    },
+    "An old upstream error no longer looks like a current problem. Tap a server to see its recent errors." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein alter Upstream-Fehler sieht nicht mehr wie ein aktuelles Problem aus. Tippe auf einen Server, um seine letzten Fehler zu sehen."
+          }
+        }
+      }
+    },
+    "Choose 1 hour, 24 hours or 7 days, and see the block rate in percent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle 1 Stunde, 24 Stunden oder 7 Tage und sieh die Blockrate in Prozent."
+          }
+        }
+      }
+    },
+    "The app finds nodes in your network and helps you connect them directly." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App findet Nodes in deinem Netzwerk und hilft dir, sie direkt zu verbinden."
           }
         }
       }

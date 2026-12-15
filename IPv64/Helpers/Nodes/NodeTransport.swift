@@ -10,7 +10,7 @@ nonisolated struct NodeTransportError: Error, Sendable {
 /// Hardened transport for direct node access (Android `localBaseClient`/`localHttpClient`, spec 01 §5.9):
 /// no redirects; for `http://` no proxy, and a host name must resolve (getaddrinfo) to local addresses only,
 /// then the request goes to that IP literal with the original `Host` header (prevents DNS rebinding).
-/// Timeouts: 15 s per request (set by `Node64.Configuration.timeoutInterval`), 5 s idle on the session.
+/// Timeouts: 15 s per request by default (set by `Node64.Configuration.timeoutInterval`, it overrides the session value), 5 s idle on the session.
 /// shortcut: URLSession has no separate connect timeout; the 5 s idle timeout is the closest equivalent.
 nonisolated final class NodeTransport: IPv64Transport {
     private let session: URLSession
@@ -112,11 +112,11 @@ private nonisolated final class NoRedirectDelegate: NSObject, URLSessionTaskDele
 
 /// Android `localNodeClient(url, key)`: one cheap Node64 client per call, agent actor "IPv64 iOS".
 nonisolated enum NodeClientFactory {
-    static func client(url: String, key: String) -> Node64? {
+    static func client(url: String, key: String, timeout: TimeInterval = 15) -> Node64? {
         guard let baseURL = URL(string: url) else { return nil }
         let plainHTTP = baseURL.scheme?.lowercased() == "http"
         return Node64(
-            configuration: .init(baseURL: baseURL, apiKey: key, agentActor: AppConfig.nodeAgentActor, timeoutInterval: 15),
+            configuration: .init(baseURL: baseURL, apiKey: key, agentActor: AppConfig.nodeAgentActor, timeoutInterval: timeout),
             transport: NodeTransport(plainHTTP: plainHTTP))
     }
 

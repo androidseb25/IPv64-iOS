@@ -107,6 +107,7 @@ struct HealthcheckView: View {
             // The list re-reads once; the detail has already updated itself.
             HealthcheckDetailView(token: route.token) { Task { await load() } }
         }
+        .navigationDestination(for: AlarmHistoryRoute.self) { _ in AlarmHistoryView() }
         .navigationDestination(for: NodeCheckRoute.self) { route in
             NodeCheckDetailView(nodeId: route.nodeId, token: route.token) { Task { await loadNodes() } }
         }
@@ -231,6 +232,12 @@ struct HealthcheckView: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            NavigationLink(value: AlarmHistoryRoute()) { Label("Alarm history", systemImage: "bell.badge") }
+        }
+        if #available(iOS 26.0, *) {
+            ToolbarSpacer(.fixed, placement: .topBarTrailing)
+        }
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
                 Picker("Status", selection: $status) {

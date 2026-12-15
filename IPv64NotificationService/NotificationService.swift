@@ -143,7 +143,7 @@ final class NotificationService: UNNotificationServiceExtension, @unchecked Send
         enum CodingKeys: String, CodingKey { case status = "Status" }
     }
 
-    /// Unread counter shared with the app (App Group key `BADGE_COUNT`); the app resets it when it is opened.
+    /// Unread counter shared with the app (App Group key `BADGE_COUNT`); the app sets it to the number of notifications left in Notification Center.
     private static func nextBadgeCount() -> Int {
         let defaults = UserDefaults(suiteName: appGroup)
         let count = (defaults?.integer(forKey: "BADGE_COUNT") ?? 0) + 1

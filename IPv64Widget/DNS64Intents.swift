@@ -90,6 +90,34 @@ struct DNS64WidgetIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "DNS64"
     static let description = IntentDescription("Blocking status of a DNS64 node.")
     @Parameter(title: "Node") var node: DNS64NodeEntity?
+    /// Widgets configured before this parameter existed keep the 24 h default.
+    @Parameter(title: "Time range", default: .day) var range: DNS64TimeRange
+}
+
+enum DNS64TimeRange: String, AppEnum {
+    case hour, day, week
+
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Time range"
+    static let caseDisplayRepresentations: [DNS64TimeRange: DisplayRepresentation] = [
+        .hour: "1 hour", .day: "24 hours", .week: "7 days",
+    ]
+
+    var api: Node64.DNS64Range {
+        switch self {
+        case .hour: .lastHour
+        case .day: .last24Hours
+        case .week: .last7Days
+        }
+    }
+
+    /// Short label for the widget text.
+    var label: String {
+        switch self {
+        case .hour: String(localized: "1 h")
+        case .day: String(localized: "24 h")
+        case .week: String(localized: "7 d")
+        }
+    }
 }
 
 struct DNS64ControlIntent: ControlConfigurationIntent {
