@@ -12816,6 +12816,66 @@
           }
         }
       }
+    },
+    "DNS64 widget" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNS64-Widget"
+          }
+        }
+      }
+    },
+    "Tapping a notification removes only that one. The others stay in Notification Center, and the badge counts them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippst du auf eine Mitteilung, verschwindet nur diese. Die anderen bleiben in der Mitteilungszentrale, und das Badge zählt sie."
+          }
+        }
+      }
+    },
+    "The bell in Healthchecks shows the recent alarms of your checks, grouped by day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Glocke in Healthchecks zeigt die letzten Alarme deiner Checks, nach Tagen gruppiert."
+          }
+        }
+      }
+    },
+    "An old upstream error no longer looks like a current problem. Tap a server to see its recent errors." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein alter Upstream-Fehler sieht nicht mehr wie ein aktuelles Problem aus. Tippe auf einen Server, um seine letzten Fehler zu sehen."
+          }
+        }
+      }
+    },
+    "Choose 1 hour, 24 hours or 7 days, and see the block rate in percent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle 1 Stunde, 24 Stunden oder 7 Tage und sieh die Blockrate in Prozent."
+          }
+        }
+      }
+    },
+    "The app finds nodes in your network and helps you connect them directly." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App findet Nodes in deinem Netzwerk und hilft dir, sie direkt zu verbinden."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
