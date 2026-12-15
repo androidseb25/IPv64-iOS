@@ -11,12 +11,22 @@
         }
       }
     },
-    "%lld blocked · 24 h" : {
+    "%@ blocked" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld blockiert · 24 Std."
+            "value" : "%@ blockiert"
+          }
+        }
+      }
+    },
+    "%lld blocked · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld blockiert · %@"
           }
         }
       }
@@ -53,12 +63,62 @@
         }
       }
     },
+    "1 hour" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Stunde"
+          }
+        }
+      }
+    },
     "15 min" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "15 Min."
+          }
+        }
+      }
+    },
+    "24 h" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 Std."
+          }
+        }
+      }
+    },
+    "24 hours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 Stunden"
+          }
+        }
+      }
+    },
+    "7 d" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 Tage"
+          }
+        }
+      }
+    },
+    "7 days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 Tage"
           }
         }
       }
@@ -463,12 +523,12 @@
         }
       }
     },
-    "Queries of the last 24 hours, %lld bars, maximum %@" : {
+    "Queries (%@), %lld bars, maximum %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anfragen der letzten 24 Stunden, %lld Balken, Maximum %@"
+            "value" : "Anfragen (%@), %lld Balken, Maximum %@"
           }
         }
       }
@@ -533,6 +593,16 @@
         }
       }
     },
+    "Time range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitraum"
+          }
+        }
+      }
+    },
     "Updated" : {
       "localizations" : {
         "de" : {
@@ -553,12 +623,12 @@
         }
       }
     },
-    "max %@ · 24 h" : {
+    "max %@ · %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "max. %@ · 24 Std."
+            "value" : "max. %@ · %@"
           }
         }
       }

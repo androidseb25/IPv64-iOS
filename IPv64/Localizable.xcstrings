@@ -12306,6 +12306,146 @@
           }
         }
       }
+    },
+    "Alarm history" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarmverlauf"
+          }
+        }
+      }
+    },
+    "Loading alarms…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarme werden geladen …"
+          }
+        }
+      }
+    },
+    "No alarms yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Alarme"
+          }
+        }
+      }
+    },
+    "The list shows when an alarm was triggered, not whether delivery succeeded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Liste zeigt, wann ein Alarm ausgelöst wurde, nicht ob die Zustellung geklappt hat."
+          }
+        }
+      }
+    },
+    "Paused until %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert bis %@"
+          }
+        }
+      }
+    },
+    "Last error %@: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Fehler %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Errors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehler"
+          }
+        }
+      }
+    },
+    "Ø response time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ø Antwortzeit"
+          }
+        }
+      }
+    },
+    "Answered first" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuerst geantwortet"
+          }
+        }
+      }
+    },
+    "Paused until" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert bis"
+          }
+        }
+      }
+    },
+    "Last error %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Fehler %@"
+          }
+        }
+      }
+    },
+    "Recent errors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Fehler"
+          }
+        }
+      }
+    },
+    "No errors in the query log." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Fehler im Query-Log."
+          }
+        }
+      }
+    },
+    "The history only reaches as far back as the query log is kept." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Verlauf reicht nur so weit zurück, wie das Query-Log aufbewahrt wird."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -38,4 +38,21 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                                             willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
         [.banner, .list, .sound]
     }
+
+    /// Tapping a push removes only that one from Notification Center; the badge follows the rest.
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                            didReceive response: UNNotificationResponse) async {
+        let id = response.notification.request.identifier
+        center.removeDeliveredNotifications(withIdentifiers: [id])   // so the parallel sync on activation doesn't count it either
+        await Self.syncBadge(excluding: id)
+    }
+
+    /// Badge and the extension's counter (App Group key `BADGE_COUNT`) = notifications still in Notification Center.
+    /// `excluding`: a tapped notification iOS may not have removed yet.
+    nonisolated static func syncBadge(excluding identifier: String? = nil) async {
+        let center = UNUserNotificationCenter.current()
+        let count = await center.deliveredNotifications().count { $0.request.identifier != identifier }
+        UserStorage.sharedDefault?.set(count, forKey: "BADGE_COUNT")
+        try? await center.setBadgeCount(count)
+    }
 }

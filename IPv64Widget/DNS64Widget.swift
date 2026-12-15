@@ -14,7 +14,7 @@ struct DNS64Entry: TimelineEntry {
         case loaded(paused: Bool, pausedUntil: Date?, queries: Int?, blocked: Int?)
     }
 
-    /// One timeline bucket of the last 24 h; Allowed = max(total - blocked, 0) as in the app's `dns64Bars`.
+    /// One timeline bucket of the chosen range; Allowed = max(total - blocked, 0) as in the app's `dns64Bars`.
     struct Bar: Identifiable {
         let index: Int
         let allowed: Int
@@ -27,6 +27,7 @@ struct DNS64Entry: TimelineEntry {
     let status: Status
     /// Empty = no chart (small size, or the timeline request failed).
     var bars: [Bar] = []
+    var range: DNS64TimeRange = .day
 
     static let sampleBars = (0..<48).map { i in Bar(index: i, allowed: 200 + (i * 37) % 180, blocked: 20 + (i * 13) % 60) }
 }
@@ -57,8 +58,8 @@ struct DNS64Provider: AppIntentTimelineProvider {
         let dns = resolved.client.dns64
         async let status = try? dns.status()
         // The counters are optional decoration; the blocking state decides reachability.
-        async let summary = try? dns.summary()
-        async let timeline: Node64.DNS64Timeline? = chart ? (try? await dns.timeline(range: .last24Hours)) : nil
+        async let summary = try? dns.summary(range: configuration.range.api)
+        async let timeline: Node64.DNS64Timeline? = chart ? (try? await dns.timeline(range: configuration.range.api)) : nil
         guard let blocking = await status.map(\.blocking) else {
             return DNS64Entry(date: .now, node: resolved.node, status: .unreachable)
         }
@@ -73,7 +74,7 @@ struct DNS64Provider: AppIntentTimelineProvider {
         return DNS64Entry(date: .now, node: resolved.node,
                           status: .loaded(paused: paused, pausedUntil: paused ? until : nil,
                                           queries: totals?.total, blocked: totals?.blocked),
-                          bars: bars)
+                          bars: bars, range: configuration.range)
     }
 }
 
@@ -120,7 +121,7 @@ struct DNS64WidgetView: View {
         if entry.bars.isEmpty {
             Spacer(minLength: 0)
         } else {
-            DNS64QueriesChart(bars: entry.bars)
+            DNS64QueriesChart(bars: entry.bars, range: entry.range)
         }
     }
 
@@ -130,9 +131,17 @@ struct DNS64WidgetView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             if let node = entry.node {
-                Text(node.name)
-                    .font(.system(.title3, design: .rounded))
-                    .lineLimit(1)
+                HStack(alignment: .firstTextBaseline) {
+                    Text(node.name)
+                        .font(.system(.title3, design: .rounded))
+                        .lineLimit(1)
+                    // Medium has no spare line; the other sizes show the rate below the counts.
+                    if widgetFamily == .systemMedium, case .loaded(_, _, let queries?, let blocked?) = entry.status,
+                       let rate = Self.blockRate(queries: queries, blocked: blocked) {
+                        Spacer(minLength: 4)
+                        Text("\(rate) blocked").font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                }
             }
             switch entry.status {
             case .noNode:
@@ -154,7 +163,10 @@ struct DNS64WidgetView: View {
                     let layout = widgetFamily == .systemMedium ? AnyLayout(HStackLayout(spacing: 4)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
                     layout {
                         Text("\(queries) queries")
-                        Text("\(blocked) blocked · 24 h")
+                        Text("\(blocked) blocked · \(entry.range.label)")
+                        if widgetFamily != .systemMedium, let rate = Self.blockRate(queries: queries, blocked: blocked) {
+                            Text("\(rate) blocked")
+                        }
                     }
                     .font(.caption2)
                     .foregroundStyle(.secondary)
@@ -164,6 +176,13 @@ struct DNS64WidgetView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// blocked / total as a percent, one decimal place below 10 %; `nil` without queries.
+    private static func blockRate(queries: Int, blocked: Int) -> String? {
+        guard queries > 0 else { return nil }
+        let share = Double(blocked) / Double(queries)
+        return share.formatted(.percent.precision(.fractionLength(share < 0.1 ? 1 : 0)))
     }
 
     private func stateText(paused: Bool, until: Date?) -> Text {
@@ -198,9 +217,10 @@ struct DNS64WidgetView: View {
     }
 }
 
-/// Stacked Allowed (green) / Blocked (red) bars of the last 24 h; no axes, only a "max N" label (no touch readout in widgets).
+/// Stacked Allowed (green) / Blocked (red) bars of the chosen range; no axes, only a "max N" label (no touch readout in widgets).
 struct DNS64QueriesChart: View {
     let bars: [DNS64Entry.Bar]
+    let range: DNS64TimeRange
 
     var body: some View {
         let maxValue = max(bars.map { $0.allowed + $0.blocked }.max() ?? 0, 1)
@@ -215,8 +235,8 @@ struct DNS64QueriesChart: View {
             .chartYAxis(.hidden)
             .chartYScale(domain: 0...maxValue)
             .frame(minHeight: 24, maxHeight: .infinity)
-            .accessibilityLabel("Queries of the last 24 hours, \(bars.count) bars, maximum \(maxValue.formatted())")
-            Text("max \(maxValue.formatted()) · 24 h")
+            .accessibilityLabel("Queries (\(range.label)), \(bars.count) bars, maximum \(maxValue.formatted())")
+            Text("max \(maxValue.formatted()) · \(range.label)")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }

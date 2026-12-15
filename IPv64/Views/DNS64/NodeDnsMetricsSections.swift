@@ -94,7 +94,9 @@ struct NodeDnsMetricsSections: View {
                 let wins = servers.reduce(0) { $0 + ($1.wins ?? 0) }
                 Section("Upstream servers") {
                     if let mode = value.mode { Text("Mode: \(mode.rawValue)").foregroundStyle(.secondary) }
-                    ForEach(servers) { upstreamRow($0, totalWins: wins) }
+                    ForEach(servers) { server in
+                        NavigationLink { NodeDnsUpstreamDetailView(server: server, dns: dns) } label: { upstreamRow(server, totalWins: wins) }
+                    }
                 }
             }
         }
@@ -112,7 +114,15 @@ struct NodeDnsMetricsSections: View {
             Text("Ø \(dns64Ms(s.avgMs)) ms · \((s.requests ?? 0).formatted()) queries · \(s.errors ?? 0) errors")
                 .font(.footnote).foregroundStyle(.secondary)
             ProgressView(value: totalWins > 0 ? Double(s.wins ?? 0) / Double(totalWins) : 0).tint(.orange)
-            if let error = s.lastError?.nonBlank { Text(verbatim: error).font(.footnote).foregroundStyle(.red) }
+            if let until = s.pausedUntil, until > .now {
+                Text("Paused until \(until.formatted(date: .omitted, time: .shortened))").font(.footnote).foregroundStyle(.orange)
+            }
+            if let error = s.lastError?.nonBlank {
+                // An old error of a healthy server is history, not a current problem.
+                let current = s.healthy == false || (s.pausedUntil ?? .distantPast) > .now
+                Text(verbatim: s.lastErrorAt.map { String(localized: "Last error \($0.formatted(.relative(presentation: .named))): \(error)") } ?? error)
+                    .font(.footnote).foregroundStyle(current ? Color.red : Color.secondary)
+            }
         }
     }
 
