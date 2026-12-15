@@ -15,9 +15,10 @@ struct NodesView: View {
     @State private var error: ErrorText?
     /// Set after a code was accepted: the list is polled until the node shows up.
     @State private var wait: WaitRequest?
+    @AppStorage("NODE64_DIRECT_SETUP_SHOWN", store: UserStorage.sharedDefault) private var setupShown = false
 
     enum NodesSheet: String, Identifiable {
-        case add, link, direct
+        case add, link, setup
         var id: String { rawValue }
     }
 
@@ -33,6 +34,9 @@ struct NodesView: View {
                 .localizedStandardCompare(NodesLogic.nodeName($1.name, nodeId: $1.nodeID)) == .orderedAscending
         }
     }
+
+    /// Cloud nodes without access stored on this device.
+    private var unconnected: [HC2Node] { cloudNodes.filter { !nodes.ids.contains($0.nodeID) } }
 
     /// Directly connected nodes that are not linked to the account (linked ones show as cloud rows).
     private var directIds: [String] {
@@ -51,6 +55,20 @@ struct NodesView: View {
     private var listView: some View {
         List {
             if wait != nil { waitingSection }
+            if !unconnected.isEmpty {
+                Section {
+                    Button { sheet = .setup } label: {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Connect directly")
+                                Text("\(unconnected.count) nodes without direct access")
+                                    .font(.subheadline).foregroundStyle(.secondary)
+                            }
+                        } icon: { Image(systemName: "key") }
+                    }
+                    .tint(.primary)
+                }
+            }
             ForEach(cloudNodes) { node in
                 NavigationLink(value: NodeRoute(id: node.nodeID)) { CloudNodeRow(node: node) }
             }
@@ -85,9 +103,9 @@ struct NodesView: View {
             switch sheet {
             // Switching the item closes this sheet and opens the form.
             case .add: AddNodeSheet(planBlocked: planReason != nil, onLink: { self.sheet = .link },
-                                    onDirect: { self.sheet = .direct })
+                                    onDirect: { self.sheet = .setup })
             case .link: NodeLinkSheet { wait = WaitRequest(before: $0) }
-            case .direct: NodeLocalSheet()
+            case .setup: NodeDirectSetupSheet()
             }
         }
         .alert("Forget access?", isPresented: Binding(get: { confirmForget != nil }, set: { if !$0 { confirmForget = nil } }),
@@ -127,7 +145,7 @@ struct NodesView: View {
                 ContentUnavailableView {
                     Label("No nodes yet", systemImage: "point.3.connected.trianglepath.dotted")
                 } description: {
-                    Text("Tap + to link a node with the code your Node64 shows under \"ipv64 link\", or connect to one directly.")
+                    Text("Tap + to find a node in your network or link one with the code from \"ipv64 link\".")
                 } actions: {
                     Button("Add node") { sheet = .add }
                 }
@@ -153,6 +171,13 @@ struct NodesView: View {
             self.error = ErrorText(error)
         }
         nodes.refresh()
+        // Offer direct access once, when nothing else is going on; before the module calls, which can hang on
+        // unreachable nodes while the user has already moved on.
+        if !Task.isCancelled, error == nil, !setupShown, sheet == nil, confirmForget == nil, wait == nil,
+           !unconnected.isEmpty || (cloudNodes.isEmpty && planReason == nil && directIds.isEmpty) {
+            setupShown = true
+            sheet = .setup
+        }
         await nodes.refreshModules()
     }
 
@@ -189,6 +214,10 @@ struct NodesView: View {
                               message: String(localized: "The node has not fetched its token yet. Make sure it is online and has internet access, then pull down to refresh."))
         }
         nodes.refresh()
+        if found, sheet == nil, confirmForget == nil, !unconnected.isEmpty {
+            setupShown = true
+            sheet = .setup
+        }
         // Last: clearing `wait` cancels this task.
         wait = nil
     }
@@ -267,7 +296,7 @@ private struct AddNodeSheet: View {
                     .disabled(planBlocked)
             }
             Section {
-                option("Connect directly", subtitle: "By IP or link and API key, without linking", systemImage: "network",
+                option("Connect directly", subtitle: "Find nodes in your network and connect them", systemImage: "network",
                        action: onDirect)
             }
         }
