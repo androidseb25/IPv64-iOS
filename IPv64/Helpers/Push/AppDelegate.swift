@@ -40,11 +40,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     }
 
     /// Tapping a push removes only that one from Notification Center; the badge follows the rest.
+    /// Completion-handler form on purpose: the async form completes off the main thread and UIKit aborts (assertion).
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
-                                            didReceive response: UNNotificationResponse) async {
+                                            didReceive response: UNNotificationResponse,
+                                            withCompletionHandler completionHandler: @escaping () -> Void) {
         let id = response.notification.request.identifier
         center.removeDeliveredNotifications(withIdentifiers: [id])   // so the parallel sync on activation doesn't count it either
-        await Self.syncBadge(excluding: id)
+        completionHandler()
+        Task { await Self.syncBadge(excluding: id) }
     }
 
     /// Badge and the extension's counter (App Group key `BADGE_COUNT`) = notifications still in Notification Center.
